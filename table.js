@@ -125,7 +125,7 @@ function desc(h,b){
   else if(k===2&&kb===1&&own)t='coppia tua più coppia del board';
   let fd=0,sd=0;if(b.length<5){for(let s=0;s<4;s++){const a=h.filter(c=>(c&3)===s).length,q=b.filter(c=>(c&3)===s).length;if(a&&a+q===4)fd=1}if(k<4)sd=sdr(h,b);if(k>=5)fd=0}
   const dt=[fd&&'progetto di colore',sd===8&&'progetto di scala con 8 outs',sd===4&&'incastro di scala'].filter(Boolean).join(' e ');
-  return{made:k,own,t:t+(dt?' con '+dt:''),fd,sd,outs:(fd?9:0)+(sd?sd-(fd?2:0):0),nut:own&&k>1}}
+  return{made:k,own,t:t+(dt?' con '+dt:''),fd,sd,outs:(fd?9:0)+(sd?sd-(fd?sd/4:0):0),nut:own&&k>1}}
 function wet(b){const s=[0,0,0,0];b.forEach(c=>s[c&3]++);const r=[...new Set(b.map(c=>c>>2))];let w=Math.max(...s)>=3?2:Math.max(...s)===2&&b.length<5?1:0,m=0;for(let l=0;l<9;l++)m=Math.max(m,r.filter(x=>x>=l&&x<l+5).length);if(m>=3)w++;return Math.min(2,w)}
 const WT=['asciutto','intermedio','bagnato'];
 
